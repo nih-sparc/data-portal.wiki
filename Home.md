@@ -1,6 +1,7 @@
 Welcome to the data-portal wiki!
 
 ## Topics
+  * [Contributing](https://github.com/nih-sparc/data-portal/wiki/Contributing-to-the-repository)
   * [Application Technology](https://github.com/nih-sparc/data-portal/wiki/Technology/)
   * Workflow for pull requests
   * Deployment
