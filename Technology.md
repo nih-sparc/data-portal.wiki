@@ -6,14 +6,36 @@ The SPARC Data Portal is build on the Flask web development framework. Component
 3) [Flask-Marshmallow](https://flask-marshmallow.readthedocs.io/en/latest/): An object serialization/deserialization library
 
 ## Front-end Framework
-Intentionally, no specific front-end library has been defined as various cores/groups within the SPARC community indicated their own preferences. We leverage the Jinja templates to render a common header allow each module in the platform to be independently developed (potentially with its own frontend framework).
+The SPARC Portal technology stack has been configured to allow multiple front-end frameworks to be used side-by-side within the web-application. 
 
-### Dashboard && Browse
-The Dashboard is implemented as a [Vue.js](https://vuejs.org/) application. It leverages:
+Using [Flask Blueprints](http://flask.pocoo.org/docs/1.0/blueprints/), modules are defined within the web-application. Each blueprint is registered in [app.py](https://github.com/nih-sparc/data-portal/blob/master/app.py) in the root folder of the application and should have its own folder within the project hierarchy. Each blueprint folder should have an html file that will be rendered and a Python file (```views.py```) configuring the Flask blueprint. A simple module can have the following hierarchy:
 
-1) The module leverages [Single File Components](https://vuejs.org/v2/guide/single-file-components.html)
-2) [Webpack](https://webpack.js.org/) is used to generate the distribution assets during/prior to deployment
+```
+/module_name/
+|-- __init__.py
+|-- views.py
+|-- static
+|-- templates
+    |-- <module_name>.html
+```
 
+The ```__init__.py``` file can be empty but is required by Flask. The ```<module_name>.html``` file should be formatted as a JinJa 2.0 template and extend the [base.html](https://github.com/nih-sparc/data-portal/blob/master/templates/base.html) template. This results in a unified header across all modules within the application. Please refer to the [Jinja 2](http://jinja.pocoo.org/docs/2.10/) documentation for details. A basic template for the HTML entry file is outlined below. Note that the application supports injection of content in both Header and Body of the HTML file and a Javascript section.
 
+```
+{% extends "base.html" %}
+{% block header %}
+  <!-- Place additional Header content here -->
+{% endblock %}
+{% block app %}
+  <!-- Place body of HTML here -->
+{% endblock %}
+{% block javascript %}
+  <!-- Place additional Javascript here -->
+  <script type="text/javascript" src="_build/bundle.js"></script>
+{% endblock %}
+```
+In order to support [Vue.js](https://vuejs.org/) modules, a custom Flask configuration is used which replaces the default Jinja markup for variables ```{{ }}``` to ```%% %%```. This configuration change can be found in [app.py](https://github.com/nih-sparc/data-portal/blob/master/app.py).
 
+## Deployment
 
+The web application is deployed on [Heroku.com](https://heroku.com/) and is set up to automatically build from the Master branch in the GitHub repository. Heroku will automatically install requirements from the ```requirements.txt``` file in the root directory and will install dependencies in the ```package.json``` file. A post-build process is used to install and build any of the additional modules defined in the web-application. This is defined in the ```heroku-postbuild``` script in ```package.json```.
