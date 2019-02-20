@@ -1,13 +1,54 @@
 # Introduction
 This page describes the required steps to setup a local development environment for the SPARC Data Portal. 
 
+## Prerequisites
+
+* Install Yarn
+You can install Yarn through the Homebrew package manager. This will also install Node.js if it is not already installed.
+
+```
+brew install yarn
+```
+
+* Make sure you have [Python](https://www.python.org/downloads/) and [Pip](https://packaging.python.org/tutorials/installing-packages/#installing-from-pypi) installed.
+
+* Install [VirtualEnv](https://virtualenv.pypa.io/en/latest/installation/) in order to create a python virtual environment for your Python packages in this project.
+
+```
+pip install virtualenv
+```
+
 ## Fork the Github repository
 Fork the repository into your own Github account. Visit the [Github documentation](https://help.github.com/articles/fork-a-repo/) for detailed information on how to fork the repository, how to clone the forked repository to your local machine and how to create pull-requests to integrate any changes you made back into the main nih-sparc/data-portal repository.
 
-## Running the web application locally
+## Create a virtual environment for Python
+* Using the terminal, go into the repository folder and instantiate a virtual environment:
+```
+cd <path-to-project-folder>
+virtualenv venv
+```
+* activate the environment:
+```
+source ./venv/bin/activate
+```
+With the virtual environment activated, you can install all the python dependencies for the project and run the web-application server. You will have to activate the virtual environment any time you open a terminal window and want to interact with the webapplication. You can de-activate the virtual environment using the ```deactivate``` command. Please see the Virtualenv documentation for more information.
 
-### Install Dependencies
+## Install Dependencies
+All Python dependencies are listed in the ```requirements.txt``` file. Install the dependencies using ```pip```. Note that the dependencies will be installed in the venv folder which is ignored by Git. Make sure you don't change the name of the virtual environment as this will result in Python dependencies being included in the Git repository.
+```
 pip install -r requirements.txt
+```
 
-### Run in Development Mode
+## Build Modules & Track updates
+Some modules will require a separate build process to generate the static assets for the web application. During deployment, this is handled by Heroku but you will manually have to trigger this process when you run the web application locally by running:
+
+```
+npm run dev-build
+```
+This will install the dependencies in the modules and build the web assets using [webpack](https://webpack.js.org/). At the end of the build, it will continue to watch for changes in your files and automatically trigger a rebuild when that happens. You can use Ctrl-C to exit this service. 
+
+## Run the application locally
+With the Webpack Filewatcher running, open a second terminal windown and start the application:
+```
 make serve
+```
