@@ -52,3 +52,6 @@ With the Webpack Filewatcher running, open a second terminal windown and start t
 ```
 make serve
 ```
+
+## Submitting pull requests
+Once you have committed changes to your local forked repository, and you have thoroughly tested the functionality of your added content, you can submit a pull request into the Master branch of the nih-sparc/data-portal repository. Your code will have to be reviewed before it will be merged into the main repository.
