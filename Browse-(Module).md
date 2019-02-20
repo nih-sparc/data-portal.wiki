@@ -30,7 +30,7 @@ The general structure of the application is outlined below:
 
 ## Build process (in Prod environment)
 * `npm install` && `npm install --only=dev` to install both dependencies and devdependencies for application.
-* `npm run build-prod` to run webpack and generate static assets
+* `npm run build-prod` to run webpack and generate static assets. The static assets are exported to the `static` folder of the Flask module and served by the Flask server. 
 
 ## Routes
 Routes are defined in `views.py` and include:
