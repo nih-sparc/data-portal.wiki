@@ -13,6 +13,7 @@ The general structure of the application is outlined below:
         `-- browse.html
 |-- vue_app
     |-- public
+        |-- index.html
     |-- src
         |-- assets
         |-- components
