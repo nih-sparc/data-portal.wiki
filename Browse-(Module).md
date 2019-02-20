@@ -1,3 +1,34 @@
 # Browse
 
-TODO
+Browse is a module that will allow users to interact with the data that is captured as meta-data and files within the SPARC data resource. The Browse module is implemented as a [Vue.js](https://vuejs.org/) application leveraging web-components to create a modular interface. 
+
+## Structure
+The general structure of the application is outlined below:
+
+```
+/dat_core/
+|-- static
+    `-- dist
+        |-- _build
+        `-- browse.html
+|-- vue_app
+    |-- public
+    |-- src
+        |-- assets
+        |-- components
+        |-- App.vue
+        `-- main.js
+    |-- babel.config.js
+    |-- package.json
+    |-- vue.config.js
+    |-- webpack.config.js
+    `-- webpack.config.prod.js
+|-- __init__.py
+`-- views.py
+```
+
+There is a webpack configuration for development and for production purposes. 
+
+
+
+
