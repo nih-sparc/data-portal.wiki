@@ -36,15 +36,27 @@ The ```__init__.py``` file can be empty but is required by Flask. The ```<module
 ```
 In order to support [Vue.js](https://vuejs.org/) modules, a custom Flask configuration is used which replaces the default Jinja markup for variables ```{{ }}``` to ```%% %%```. This configuration change can be found in [app.py](https://github.com/nih-sparc/data-portal/blob/master/app.py).
 
+## Environment variables
+The following environment variables are available in production through the ```Config``` class (see [here](https://github.com/nih-sparc/data-portal/blob/master/config.py)):
+
+```
+BLACKFYNN_API_TOKEN
+BLACKFYNN_API_SECRET
+BLACKFYNN_API_HOST
+BLACKFYNN_CONCEPTS_API_HOST
+```
+
 ## Deployment
 
 The web application is deployed on [Heroku.com](https://heroku.com/) and is set up to automatically build from the Master branch in the GitHub repository. Heroku will automatically install requirements from the ```requirements.txt``` file in the root directory and will install dependencies in the ```package.json``` file. A post-build process is used to install and build any of the additional modules defined in the web-application. This is defined in the ```heroku-postbuild``` script in ```package.json```.
 
 ## Modules
-
 The project consist of a number of independent modules. Each module is further described below:
 
 * [Dashboard](https://github.com/nih-sparc/data-portal/wiki/Dashboard-(Module))
 * [Browse](https://github.com/nih-sparc/data-portal/wiki/Browse-(Module))
 * SPARC-SIM
 * SPARC-MAP
+
+
+
