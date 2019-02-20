@@ -44,7 +44,7 @@ The web application is deployed on [Heroku.com](https://heroku.com/) and is set 
 
 The project consist of a number of independent modules. Each module is further described below:
 
-* Dashboard
-* [Browse]()
+* [Dashboard](https://github.com/nih-sparc/data-portal/wiki/Dashboard-(Module))
+* [Browse](https://github.com/nih-sparc/data-portal/wiki/Browse-(Module))
 * SPARC-SIM
 * SPARC-MAP
