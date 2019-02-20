@@ -30,7 +30,7 @@ The general structure of the application is outlined below:
 
 ## Build process (in Prod environment)
 * `npm install` && `npm install --only=dev` to install both dependencies and devdependencies for application.
-* `npm run build-prod' to run webpack and generate static assets
+* `npm run build-prod` to run webpack and generate static assets
 
 ## Routes
 Routes are defined in `views.py` and include:
