@@ -39,3 +39,12 @@ In order to support [Vue.js](https://vuejs.org/) modules, a custom Flask configu
 ## Deployment
 
 The web application is deployed on [Heroku.com](https://heroku.com/) and is set up to automatically build from the Master branch in the GitHub repository. Heroku will automatically install requirements from the ```requirements.txt``` file in the root directory and will install dependencies in the ```package.json``` file. A post-build process is used to install and build any of the additional modules defined in the web-application. This is defined in the ```heroku-postbuild``` script in ```package.json```.
+
+## Modules
+
+The project consist of a number of independent modules. Each module is further described below:
+
+* Dashboard
+* [Browse]()
+* SPARC-SIM
+* SPARC-MAP
