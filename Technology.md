@@ -2,7 +2,7 @@
 The SPARC Data Portal is build on the Flask web development framework. Component leveraged in this project include:
 
 1) [Flask](http://flask.pocoo.org/): A python based framework. Flask leverages [Jinja 2](http://jinja.pocoo.org/docs/2.10/) as its templating language.
-2) [Flask Blueprints](http://flask.pocoo.org/docs/1.0/blueprints/): Support for modularizing the application
+2) [Flask Blueprints](http://flask.pocoo.org/docs/1.0/blueprints/): Support for modularizing the application. Using blueprints, we allow for different development teams to leverage the front-end tools that they prefer and increase the modularity of the SPARC Data Portal. 
 3) [Flask-Marshmallow](https://flask-marshmallow.readthedocs.io/en/latest/): An object serialization/deserialization library
 
 ## Front-end Framework
