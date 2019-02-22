@@ -50,6 +50,7 @@ This will install the dependencies in the modules and build the web assets using
 ## Run the application locally
 With the Webpack Filewatcher running, open a second terminal windown and start the application:
 ```
+source ./venv/bin/activate
 make serve
 ```
 
