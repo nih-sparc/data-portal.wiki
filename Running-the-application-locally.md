@@ -40,10 +40,11 @@ pip install -r requirements.txt
 ```
 
 ## Build Modules & Track updates
-Some modules will require a separate build process to generate the static assets for the web application. During deployment, this is handled by Heroku but you will manually have to trigger this process when you run the web application locally by running:
+Some modules will require a separate build process to generate the static assets for the web application. During deployment, this is handled by Heroku but you will manually have to trigger this process when you run the web application locally by running the following commands in separate terminal windows:
 
 ```
-npm run dev-build
+npm run dev-build-dashboard
+npm run dev-build-browse
 ```
 This will install the dependencies in the modules and build the web assets using [webpack](https://webpack.js.org/). At the end of the build, it will continue to watch for changes in your files and automatically trigger a rebuild when that happens. You can use Ctrl-C to exit this service. 
 
