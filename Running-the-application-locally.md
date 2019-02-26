@@ -3,13 +3,6 @@ This page describes the required steps to setup a local development environment 
 
 ## Prerequisites
 
-* Install Yarn
-You can install Yarn through the Homebrew package manager. This will also install Node.js if it is not already installed.
-
-```
-brew install yarn
-```
-
 * Make sure you have [Python](https://www.python.org/downloads/) and [Pip](https://packaging.python.org/tutorials/installing-packages/#installing-from-pypi) installed.
 
 * Install [VirtualEnv](https://virtualenv.pypa.io/en/latest/installation/) in order to create a python virtual environment for your Python packages in this project.
