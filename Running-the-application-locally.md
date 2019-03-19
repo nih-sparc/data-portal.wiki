@@ -32,6 +32,17 @@ All Python dependencies are listed in the ```requirements.txt``` file. Install t
 pip install -r requirements.txt
 ```
 
+## Setting environment variables
+For running the platform locally, make sure you set the right environment variables. Make sure you don't store any TOKEN or API_SECRET in code that is committed to the repository.
+
+```
+export BLACKFYNN_API_TOKEN=xxxxxxxx-8b7e-d12458571117
+export BLACKFYNN_API_SECRET=xxxxxxxxxx70-612411755996
+export BLACKFYNN_API_HOST=https://api.blackfynn.io
+export BLACKFYNN_CONCEPTS_API_HOST=https://concepts.api.blackfynn.io
+
+```
+
 ## Build Modules & Track updates
 Some modules will require a separate build process to generate the static assets for the web application. During deployment, this is handled by Heroku but you will manually have to trigger this process when you run the web application locally by running the following commands in separate terminal windows:
 
