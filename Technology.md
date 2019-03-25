@@ -50,6 +50,10 @@ BLACKFYNN_CONCEPTS_API_HOST
 
 The web application is deployed on [Heroku.com](https://heroku.com/) and is set up to automatically build from the Master branch in the GitHub repository. Heroku will automatically install requirements from the ```requirements.txt``` file in the root directory and will install dependencies in the ```package.json``` file. A post-build process is used to install and build any of the additional modules defined in the web-application. This is defined in the ```heroku-postbuild``` script in ```package.json```.
 
+## Heroku
+As mentioned above, Data Portal web application is deployed on Heroku, the app is built on an Ubuntu 18.04 image curated and maintained by Heroku called [Stacks](https://devcenter.heroku.com/articles/stack). By default, newly created Python apps are built with python3.6.8, more information can be found [here](https://devcenter.heroku.com/articles/python-support#specifying-a-python-version).
+
+
 ## Modules
 The project consist of a number of independent modules. Each module is further described below:
 
