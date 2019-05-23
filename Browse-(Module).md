@@ -2,6 +2,8 @@
 
 Browse is a module that will allow users to interact with the data that is captured as meta-data and files within the SPARC data resource. The Browse module is implemented as a [Vue.js](https://vuejs.org/) application leveraging web-components to create a modular interface. 
 
+The front-end framework leverages [Element](https://element.eleme.io/#/en-US) components.
+
 ## Code Structure
 The general structure of the application is outlined below:
 
