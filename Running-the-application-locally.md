@@ -47,6 +47,7 @@ export BLACKFYNN_CONCEPTS_API_HOST=https://concepts.api.blackfynn.io
 Some modules will require a separate build process to generate the static assets for the web application. During deployment, this is handled by Heroku but you will manually have to trigger this process when you run the web application locally by running the following commands in separate terminal windows:
 
 ```
+npm run dev-build-shared
 npm run dev-build-dashboard
 npm run dev-build-browse
 ```
